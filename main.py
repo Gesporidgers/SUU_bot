@@ -49,7 +49,8 @@ def handle_answer(message):
             formate_answer(message)  # отправка следующего вопроса
         else:
             bot.send_message(message.from_user.id, f"Правильных ответов: {answered}/5\nМожно повторить прохождение используя /start")
-            is_started =False 
+            is_started =False
+            index = 0
     else:  # если нет, то просим пользователя это сделать
         bot.send_message(message.from_user.id, "Вы не начали тест. Начните его, используя /start")
 

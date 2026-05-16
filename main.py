@@ -39,7 +39,7 @@ def handle_answer(message):
     global index  # обращаемся к глобальному индексу вопроса
     global answered
     if is_started:  # если тест начат, то обрабатываем ответ
-        if selected_questions[index].correct_answer.lower() == message.text:
+        if selected_questions[index].correct_answer.lower() == str(message.text).lower():
             bot.send_message(message.from_user.id, "Ответ верный")
             answered+=1
         else:

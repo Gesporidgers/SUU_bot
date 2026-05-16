@@ -16,7 +16,9 @@ class Question:
         return Question(dct['text'],dct['question_type'],dct['correct_answer'], dct['note'], dct['answers'])
 
     def __str__(self):
-        if self.note == "":
-            return f"{self.text}"
-        else:
-            return f"{self.text}\n\nПримечание: _{self.note}_"
+        result = self.text + "\n"
+        for i in range(len(self.answers)):
+            result += f"{self.answers[i]}\n"
+        if self.note != "":
+            result += f"Примечание: _{self.note}_"
+        return result

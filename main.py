@@ -4,7 +4,7 @@ import Question
 import random
 
 # Задаём данные для бота
-bot = telebot.TeleBot('8766514836:AAH0EqclWDSXLkaZefJeSk4i06xOMthv_ys')
+bot = telebot.TeleBot('8766514836:AAE0l7DNwmbCcIWQLX77Zu_Er3G8nSm_ENM')
 bot.set_webhook()
 
 # Необходимые глобальные переменные

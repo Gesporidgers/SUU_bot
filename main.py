@@ -1,3 +1,5 @@
+from sqlite3 import Date
+
 import telebot
 import json
 import Question
@@ -10,6 +12,7 @@ bot.set_webhook()
 # Необходимые глобальные переменные
 db: list[Question.Question]
 selected_questions: list[Question.Question]
+wrong_answers = []
 index = 0
 answered = 0
 is_started = False
@@ -24,6 +27,7 @@ def start(message):
     global selected_questions
     global is_started
     is_started = True
+    #random.seed(Date.today().ctime())
     selected_questions = random.choices(db,k=5)
     formate_answer(message)
 
@@ -44,11 +48,19 @@ def handle_answer(message):
             answered+=1
         else:
             bot.send_message(message.from_user.id, f"Ответ неверный")
+            wrong_answers.append((selected_questions[index],str(message.text)))
         if index < 4:
             index += 1
             formate_answer(message)  # отправка следующего вопроса
         else:
-            bot.send_message(message.from_user.id, f"Правильных ответов: {answered}/5\nМожно повторить прохождение используя /start")
+            bot.send_message(message.from_user.id, f"Правильных ответов: {answered}/5")
+            if len(wrong_answers) != 0:
+                info_about_mistakes = ""
+                for i in wrong_answers:
+                    info_about_mistakes += f"Вопрос: {str(i[0])}\n\nВаш вариант ответа: _{i[1]}_ -- неверен! \
+                                            \n\nПравильный ответ: *{i[0].correct_answer}*\n\nОбъяснение: {i[0].explanation}\n---\n"
+                bot.send_message(message.from_user.id,info_about_mistakes,parse_mode="MARKDOWN")
+            bot.send_message(message.from_user.id,"Можно повторить прохождение используя /start")
             is_started =False
             index = 0
     else:  # если нет, то просим пользователя это сделать

@@ -23,6 +23,6 @@ jobs:
 
       - name: Push Docker image
         run: |
-        IMAGE_NAME=ghcr.io/$(echo ${{ github.repository }} | tr '[:upper:]' '[:lower:]')/flight-todo
-        docker tag flight-todo $IMAGE_NAME:latest
+        IMAGE_NAME=ghcr.io/$(echo ${{ github.repository }} | tr '[:upper:]' '[:lower:]')/suu_bot
+        docker tag suu_bot $IMAGE_NAME:latest
         docker push $IMAGE_NAME:latest

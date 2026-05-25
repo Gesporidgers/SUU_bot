@@ -3,13 +3,13 @@ from sqlite3 import Date
 import telebot
 from telebot.types import BotCommand, BotCommandScopeChat
 import json
-from os import rename
+from os import rename, getenv
 from datetime import datetime
 import Question
 import random
 
 # Задаём данные для бота
-bot = telebot.TeleBot('8766514836:AAE0l7DNwmbCcIWQLX77Zu_Er3G8nSm_ENM')
+bot = telebot.TeleBot(getenv('BOT_TOKEN'))
 bot.set_webhook()
 
 # Необходимые глобальные переменные
